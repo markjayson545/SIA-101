@@ -1,0 +1,11 @@
+Laboratory Activity No. 3
+Attached herewith are the files used in my last SOAP Demo that covers database creation, Create and Read operations, basic authentication and authorization implementation using GUID, and API Security using GUID as token ID. Use these files to run our SOAP-based 3-tier architecture system in your laptops. Add Update, Delete, and Searching operations in the SOAP server. Complete also the PHP front-end pages with a login page and a CRUD page with a Welcome User and logout functionalities. Submit the recorded video of your working 3-tier Architecture system showing all the working operations and actual data changes in your database tables. Deadline of submission of your output video is today at 5pm.
+Resources links.txt
+getallproducts.php
+DataAccess.cs
+IT4bSoapServer.asmx 23.cs
+Product.cs
+Token.cs
+User.cs
+Web.config
+ 

@@ -1,0 +1,8 @@
+Laboratory Activity No. 5
+Build an ASP.NET Core REST Web API with complete CRUD operations and a PHP REST API client that consumes all its web services. Use the attached files and be guided by my recorded demo lecture on REST API. Submit a recorded screen video of your running output in the reply section of this post not later than 5:00pm today. Do not upload your source codes so other groups cannot copy your work.
+restapiclientdemo.zip
+appsettings.json
+Program.cs
+Movie.cs
+MovieContext.cs
+ 

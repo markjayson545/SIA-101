@@ -1,0 +1,47 @@
+Resources links:
+
+https://visualstudio.microsoft.com/downloads/
+
+https://www.microsoft.com/en/sql-server/sql-server-downloads
+
+https://learn.microsoft.com/en-us/ssms/install/install
+
+SQL Scripts:
+
+//Products Table
+CREATE TABLE [dbo].[Products](
+	[ProductId] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](50) NULL,
+	[Price] [decimal](18, 2) NULL,
+	[Stock] [int] NULL,
+ CONSTRAINT [PK_Products] PRIMARY KEY CLUSTERED 
+(
+	[ProductId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+
+//Users
+CREATE TABLE [dbo].[Users](
+	[UserId] [uniqueidentifier] NOT NULL,
+	[Username] [nvarchar](50) NULL,
+	[Password] [nvarchar](max) NULL,
+	[AccountType] [nvarchar](50) NULL,
+ CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED 
+(
+	[UserId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+
+
+//Tokens
+CREATE TABLE [dbo].[Tokens](
+	[TokenId] [uniqueidentifier] NOT NULL,
+	[UserId] [uniqueidentifier] NULL,
+	[Status] [nvarchar](50) NULL,
+	[DateCreated] [datetime2](7) NULL,
+	[DateUpdated] [datetime2](7) NULL,
+ CONSTRAINT [PK_Tokens] PRIMARY KEY CLUSTERED 
+(
+	[TokenId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]

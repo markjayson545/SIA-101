@@ -1,0 +1,5 @@
+Laboratory Activity No. 6
+Securing your REST backend API
+ 
+Use the same REST Backend API you submitted in Lab Activity No. 5. Add two more tables namely user table and token table. Create corresponding Model Class for user and token table. The user table will be used for the login and logout URIs. The token table will generate the API token using GUID which will be valid as long as the status is "Logged In". Include the valid Token in all URIs or endpoints of the API's CRUD operations to provide data security. The mechanism is the same with the one you did in your SOAP Backend API. Create the corresponding PHP front-end to consume the REST API endpoints. Submit the screen video of your output in the reply section of this post not later than December 3, 2026 5:00PM. In the video, show the working URIs in the Swagger page and the working PHP front-end with login and logout. A valid login will display the CRUD page for the movies page.
+ 

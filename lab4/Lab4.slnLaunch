@@ -1,0 +1,9 @@
+[
+  {
+    "Name": "Lab 4 SOAP and Web Forms",
+    "Projects": [
+      { "Path": "SoapServer\\SoapServer.csproj", "Action": "StartWithoutDebugging" },
+      { "Path": "WebFormsClient\\WebFormsClient.csproj", "Action": "Start" }
+    ]
+  }
+]

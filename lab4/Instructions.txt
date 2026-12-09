@@ -1,0 +1,3 @@
+Laboratory Activity No. 4
+Use the same SOAP Backend API you submitted in your lab activity no. 3. Create an ASP.NET web application client (an .aspx file) that will consume the web services (methods) of the SOAP Backend API. Create a user interface similar or exactly the same with the one you created in your PHP web application client. Submit a recorded screen video of your running output in the reply section of this post not later than 5:00pm today. Do not upload your source codes so other groups cannot copy your work.
+ 
