@@ -1,0 +1,18 @@
+{
+  "title": "REST 04 — Create a new table and complete CRUD API",
+  "edits": [
+    {
+      "path": "lab5/Director.cs",
+      "create": "using System.ComponentModel.DataAnnotations;\n\nnamespace ITSecBRestDemo.Models;\n\npublic class Director\n{\n    public int Id { get; set; }\n\n    [Required, StringLength(100)]\n    public string Name { get; set; } = \"\";\n}\n"
+    },
+    {
+      "path": "lab5/MovieContext.cs",
+      "before": "        public DbSet<Movie> Movies { get; set; } = null!;",
+      "after": "        public DbSet<Movie> Movies { get; set; } = null!;\n        public DbSet<Director> Directors { get; set; } = null!;"
+    },
+    {
+      "path": "lab5/Controllers/DirectorsController.cs",
+      "create": "using ITSecBRestDemo.Models;\nusing Microsoft.AspNetCore.Mvc;\nusing Microsoft.EntityFrameworkCore;\nusing System.ComponentModel.DataAnnotations;\n\nnamespace ITSecBRestDemo.Controllers;\n\n[ApiController]\n[Route(\"api/[controller]\")]\npublic class DirectorsController(MovieContext database) : ControllerBase\n{\n    [HttpGet]\n    public async Task<ActionResult<List<Director>>> GetDirectors(CancellationToken ct)\n    {\n        return await database.Directors.AsNoTracking().OrderBy(d => d.Id).ToListAsync(ct);\n    }\n\n    [HttpGet(\"{id:int}\")]\n    public async Task<ActionResult<Director>> GetDirector(int id, CancellationToken ct)\n    {\n        var director = await database.Directors.AsNoTracking().FirstOrDefaultAsync(d => d.Id == id, ct);\n        return director is null ? NotFound() : director;\n    }\n\n    [HttpPost]\n    public async Task<ActionResult<Director>> Create(DirectorInput input, CancellationToken ct)\n    {\n        var director = new Director { Name = input.Name.Trim() };\n        database.Directors.Add(director);\n        await database.SaveChangesAsync(ct);\n        return CreatedAtAction(nameof(GetDirector), new { id = director.Id }, director);\n    }\n\n    [HttpPut(\"{id:int}\")]\n    public async Task<IActionResult> Update(int id, DirectorInput input, CancellationToken ct)\n    {\n        var director = await database.Directors.FindAsync([id], ct);\n        if (director is null) return NotFound();\n        director.Name = input.Name.Trim();\n        try\n        {\n            await database.SaveChangesAsync(ct);\n        }\n        catch (DbUpdateConcurrencyException)\n        {\n            return NotFound();\n        }\n        return NoContent();\n    }\n\n    [HttpDelete(\"{id:int}\")]\n    public async Task<IActionResult> Delete(int id, CancellationToken ct)\n    {\n        var deleted = await database.Directors.Where(d => d.Id == id).ExecuteDeleteAsync(ct);\n        return deleted == 0 ? NotFound() : NoContent();\n    }\n}\n\npublic record DirectorInput([Required, StringLength(100)] string Name);\n"
+    }
+  ]
+}

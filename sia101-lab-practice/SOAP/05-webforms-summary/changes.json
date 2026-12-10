@@ -1,0 +1,25 @@
+{
+  "title": "SOAP 05 — Add a Web Forms button that calls SOAP",
+  "edits": [
+    {
+      "path": "lab4/SoapServer/IT4bSoapServer.asmx.cs",
+      "before": "        [WebMethod]\n        public string Login(string username, string password)",
+      "after": "        [WebMethod]\n        public decimal GetInventoryValue(string tokenid)\n        {\n            decimal total = 0;\n            foreach (var product in GetAllProducts(tokenid))\n                total += product.Price * product.Stock;\n            return total;\n        }\n\n        [WebMethod]\n        public string Login(string username, string password)"
+    },
+    {
+      "path": "lab4/WebFormsClient/ProductSoap.cs",
+      "before": "        [SoapDocumentMethod(Contract + \"GetAllProducts\",",
+      "after": "        [SoapDocumentMethod(Contract + \"GetInventoryValue\", Use = SoapBindingUse.Literal, ParameterStyle = SoapParameterStyle.Wrapped)]\n        public decimal GetInventoryValue(string tokenid) =>\n            (decimal)Invoke(nameof(GetInventoryValue), new object[] { tokenid })[0];\n\n        [SoapDocumentMethod(Contract + \"GetAllProducts\","
+    },
+    {
+      "path": "lab4/WebFormsClient/Default.aspx",
+      "before": "            <h2>Products</h2>",
+      "after": "            <asp:Button runat=\"server\" Text=\"Show inventory value\" OnClick=\"ShowInventoryValue\" />\n            <h2>Products</h2>"
+    },
+    {
+      "path": "lab4/WebFormsClient/Default.aspx.cs",
+      "before": "        protected void Search(object sender, EventArgs e)",
+      "after": "        protected void ShowInventoryValue(object sender, EventArgs e)\n        {\n            if (Token == null)\n                return;\n\n            Call(soap =>\n            {\n                var value = soap.GetInventoryValue(Token);\n                Notice.Text = \"Total inventory value: \" + value.ToString(\"0.00\", CultureInfo.InvariantCulture);\n            });\n        }\n\n        protected void Search(object sender, EventArgs e)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "SOAP 03 — Update just one database field",
+  "edits": [
+    {
+      "path": "lab3/DataAccess.cs",
+      "before": "        public bool DeleteProduct(Guid token, int id)",
+      "after": "        public bool UpdateStock(Guid token, int id, int stock)\n        {\n            return WithToken(token,\n                \"UPDATE dbo.Products SET Stock = @stock WHERE ProductId = @id\", command =>\n                {\n                    command.Parameters.Add(\"@id\", SqlDbType.Int).Value = id;\n                    command.Parameters.Add(\"@stock\", SqlDbType.Int).Value = stock;\n                    return command.ExecuteNonQuery() == 1;\n                });\n        }\n\n        public bool DeleteProduct(Guid token, int id)"
+    },
+    {
+      "path": "lab3/IT4bSoapServer.asmx.cs",
+      "before": "        [WebMethod]\n        public string Login(string username, string password)",
+      "after": "        [WebMethod]\n        public void UpdateStock(int productId, int stock, string tokenid)\n        {\n            if (productId <= 0 || stock < 0)\n                throw ClientFault(\"Invalid product ID or stock.\");\n\n            if (!dataAccess.UpdateStock(ParseToken(tokenid), productId, stock))\n                throw ClientFault(\"Product not found.\");\n        }\n\n        [WebMethod]\n        public string Login(string username, string password)"
+    }
+  ]
+}

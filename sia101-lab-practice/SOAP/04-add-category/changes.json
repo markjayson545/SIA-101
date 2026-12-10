@@ -1,0 +1,100 @@
+{
+  "title": "SOAP 04 — Add a Category field end to end",
+  "edits": [
+    {
+      "path": "lab3/setup.sql",
+      "before": "        Stock int NOT NULL CHECK (Stock >= 0)\n    );\nIF OBJECT_ID(N'dbo.Users', N'U') IS NULL",
+      "after": "        Stock int NOT NULL CHECK (Stock >= 0),\n        Category nvarchar(50) NOT NULL CONSTRAINT DF_Products_Category DEFAULT N'Uncategorized'\n    );\nIF COL_LENGTH(N'dbo.Products', N'Category') IS NULL\n    ALTER TABLE dbo.Products ADD Category nvarchar(50) NOT NULL CONSTRAINT DF_Products_Category DEFAULT N'Uncategorized';\nIF OBJECT_ID(N'dbo.Users', N'U') IS NULL"
+    },
+    {
+      "path": "lab3/Product.cs",
+      "before": "        public int Stock { get; set; }",
+      "after": "        public int Stock { get; set; }\n        public string Category { get; set; }"
+    },
+    {
+      "path": "lab3/DataAccess.cs",
+      "before": "SELECT ProductId, Name, Price, Stock FROM dbo.Products",
+      "after": "SELECT ProductId, Name, Price, Stock, Category FROM dbo.Products"
+    },
+    {
+      "path": "lab3/DataAccess.cs",
+      "before": "                                Stock = reader.IsDBNull(3) ? 0 : reader.GetInt32(3)",
+      "after": "                                Stock = reader.IsDBNull(3) ? 0 : reader.GetInt32(3),\n                                Category = reader.GetString(4)"
+    },
+    {
+      "path": "lab3/DataAccess.cs",
+      "before": "INSERT dbo.Products (Name, Price, Stock) OUTPUT inserted.ProductId VALUES (@name, @price, @stock)",
+      "after": "INSERT dbo.Products (Name, Price, Stock, Category) OUTPUT inserted.ProductId VALUES (@name, @price, @stock, @category)"
+    },
+    {
+      "path": "lab3/DataAccess.cs",
+      "before": "UPDATE dbo.Products SET Name = @name, Price = @price, Stock = @stock WHERE ProductId = @id",
+      "after": "UPDATE dbo.Products SET Name = @name, Price = @price, Stock = @stock, Category = @category WHERE ProductId = @id"
+    },
+    {
+      "path": "lab3/DataAccess.cs",
+      "before": "            command.Parameters.Add(\"@stock\", SqlDbType.Int).Value = product.Stock;",
+      "after": "            command.Parameters.Add(\"@stock\", SqlDbType.Int).Value = product.Stock;\n            command.Parameters.Add(\"@category\", SqlDbType.NVarChar, 50).Value = product.Category;"
+    },
+    {
+      "path": "lab3/IT4bSoapServer.asmx.cs",
+      "before": "public int AddProduct(string name, decimal price, int stock, string tokenid)",
+      "after": "public int AddProduct(string name, decimal price, int stock, string category, string tokenid)"
+    },
+    {
+      "path": "lab3/IT4bSoapServer.asmx.cs",
+      "before": "ValidateProduct(0, name, price, stock)",
+      "after": "ValidateProduct(0, name, price, stock, category)"
+    },
+    {
+      "path": "lab3/IT4bSoapServer.asmx.cs",
+      "before": "public void UpdateProduct(int productId, string name, decimal price, int stock, string tokenid)",
+      "after": "public void UpdateProduct(int productId, string name, decimal price, int stock, string category, string tokenid)"
+    },
+    {
+      "path": "lab3/IT4bSoapServer.asmx.cs",
+      "before": "ValidateProduct(productId, name, price, stock)",
+      "after": "ValidateProduct(productId, name, price, stock, category)"
+    },
+    {
+      "path": "lab3/IT4bSoapServer.asmx.cs",
+      "before": "private static Product ValidateProduct(int id, string name, decimal price, int stock)",
+      "after": "private static Product ValidateProduct(int id, string name, decimal price, int stock, string category)"
+    },
+    {
+      "path": "lab3/IT4bSoapServer.asmx.cs",
+      "before": "            return new Product { ProductId = id, Name = name, Price = price, Stock = stock };",
+      "after": "            category = category?.Trim();\n            if (string.IsNullOrWhiteSpace(category) || category.Length > 50)\n                throw ClientFault(\"Invalid category.\");\n\n            return new Product { ProductId = id, Name = name, Price = price, Stock = stock, Category = category };"
+    },
+    {
+      "path": "lab3/index.php",
+      "before": "'Search text must be 50 characters or fewer.', 'Enter a product name']",
+      "after": "'Search text must be 50 characters or fewer.', 'Enter a product name', 'Invalid category.']"
+    },
+    {
+      "path": "lab3/index.php",
+      "before": "                    $args += ['name' => $_POST['name'] ?? '', 'price' => $price, 'stock' => $stock];",
+      "after": "                    $args += ['name' => $_POST['name'] ?? '', 'price' => $price, 'stock' => $stock,\n                        'category' => $_POST['category'] ?? ''];"
+    },
+    {
+      "path": "lab3/index.php",
+      "before": "            <button name=\"action\" value=\"save\">Save</button>",
+      "after": "            <label>Category <input name=\"category\" maxlength=\"50\" value=\"<?= h($edit->Category ?? 'Uncategorized') ?>\" required></label>\n            <button name=\"action\" value=\"save\">Save</button>"
+    },
+    {
+      "path": "lab3/index.php",
+      "before": "<th>Stock</th><th>Actions</th>",
+      "after": "<th>Stock</th><th>Category</th><th>Actions</th>"
+    },
+    {
+      "path": "lab3/index.php",
+      "before": "                        <td class=\"actions\">",
+      "after": "                        <td><?= h($product->Category) ?></td>\n                        <td class=\"actions\">"
+    },
+    {
+      "path": "lab3/index.php",
+      "before": "colspan=\"5\">No products found.",
+      "after": "colspan=\"6\">No products found."
+    }
+  ]
+}

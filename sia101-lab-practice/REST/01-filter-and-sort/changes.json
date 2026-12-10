@@ -1,0 +1,30 @@
+{
+  "title": "REST 01 — Add genre filtering and sorting",
+  "edits": [
+    {
+      "path": "lab5/Controllers/MoviesController.cs",
+      "before": "    [HttpGet]\n    public async Task<ActionResult<List<Movie>>> GetMovies([FromQuery] string? title, CancellationToken cancellationToken)\n    {\n        var movies = database.Movies.AsNoTracking();\n        if (!string.IsNullOrWhiteSpace(title))\n            movies = movies.Where(movie => movie.Title.Contains(title.Trim()));\n\n        return await movies.OrderBy(movie => movie.Id).ToListAsync(cancellationToken);\n    }",
+      "after": "    [HttpGet]\n    public async Task<ActionResult<List<Movie>>> GetMovies(\n        [FromQuery] string? title, [FromQuery] string? genre,\n        [FromQuery] string? sort, CancellationToken cancellationToken)\n    {\n        var movies = database.Movies.AsNoTracking();\n        if (!string.IsNullOrWhiteSpace(title))\n            movies = movies.Where(movie => movie.Title.Contains(title.Trim()));\n        if (!string.IsNullOrWhiteSpace(genre))\n            movies = movies.Where(movie => movie.Genre.Contains(genre.Trim()));\n\n        var ordered = sort == \"newest\"\n            ? movies.OrderByDescending(movie => movie.ReleaseDate).ThenBy(movie => movie.Id)\n            : movies.OrderBy(movie => movie.Id);\n        return await ordered.ToListAsync(cancellationToken);\n    }"
+    },
+    {
+      "path": "lab5/restapiclientdemo/index.php",
+      "before": "$id = (int) ($_GET['edit'] ?? 0);",
+      "after": "$genre = trim((string) ($_GET['genre'] ?? ''));\n$sort = ($_GET['sort'] ?? '') === 'newest' ? 'newest' : '';\n$id = (int) ($_GET['edit'] ?? 0);"
+    },
+    {
+      "path": "lab5/restapiclientdemo/index.php",
+      "before": "    $movies = api('GET', '/api/Movies' . ($query === '' ? '' : '?' . http_build_query(['title' => $query])));",
+      "after": "    $movies = api('GET', '/api/Movies?' . http_build_query(['title' => $query, 'genre' => $genre, 'sort' => $sort]));"
+    },
+    {
+      "path": "lab5/restapiclientdemo/index.php",
+      "before": "        <div class=\"col-auto\"><button class=\"btn btn-primary\">Search</button></div>",
+      "after": "        <label class=\"col-md-3\">Genre <input name=\"genre\" class=\"form-control\" value=\"<?= h($genre) ?>\"></label>\n        <label class=\"col-md-3\">Sort\n            <select name=\"sort\" class=\"form-select\">\n                <option value=\"\" <?= $sort === '' ? 'selected' : '' ?>>Default</option>\n                <option value=\"newest\" <?= $sort === 'newest' ? 'selected' : '' ?>>Newest first</option>\n            </select>\n        </label>\n        <div class=\"col-auto\"><button class=\"btn btn-primary\">Search</button></div>"
+    },
+    {
+      "path": "lab5/restapiclientdemo/index.php",
+      "before": "&amp;q=<?= h(rawurlencode($query)) ?>",
+      "after": "&amp;q=<?= h(rawurlencode($query)) ?>&amp;genre=<?= h(rawurlencode($genre)) ?>&amp;sort=<?= h(rawurlencode($sort)) ?>"
+    }
+  ]
+}

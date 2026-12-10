@@ -1,0 +1,50 @@
+{
+  "title": "REST 03 — Add a Rating field end to end",
+  "edits": [
+    {
+      "path": "lab5/Movie.cs",
+      "before": "        public DateTime ReleaseDate { get; set; }",
+      "after": "        public DateTime ReleaseDate { get; set; }\n\n        [Range(0, 10)]\n        public double Rating { get; set; }"
+    },
+    {
+      "path": "lab5/MovieInput.cs",
+      "before": "    [Required, DataType(DataType.Date)] DateTime ReleaseDate);",
+      "after": "    [Required, DataType(DataType.Date)] DateTime ReleaseDate,\n    [Required, Range(0, 10)] double? Rating);"
+    },
+    {
+      "path": "lab5/Controllers/MoviesController.cs",
+      "before": "        movie.ReleaseDate = input.ReleaseDate.Date;",
+      "after": "        movie.ReleaseDate = input.ReleaseDate.Date;\n        movie.Rating = input.Rating!.Value;"
+    },
+    {
+      "path": "lab5/restapiclientdemo/index.php",
+      "before": "            api($id > 0 ? 'PUT' : 'POST',",
+      "after": "            $rating = filter_var($_POST['rating'] ?? null, FILTER_VALIDATE_FLOAT);\n            if ($rating === false || $rating < 0 || $rating > 10) {\n                throw new RuntimeException('Enter a rating from 0 to 10.');\n            }\n            $data['rating'] = $rating;\n            api($id > 0 ? 'PUT' : 'POST',"
+    },
+    {
+      "path": "lab5/restapiclientdemo/index.php",
+      "before": "        <div class=\"col-auto\"><button name=\"action\" value=\"save\" class=\"btn btn-primary\">Save</button></div>",
+      "after": "        <label class=\"col-md-3\">Rating <input name=\"rating\" type=\"number\" min=\"0\" max=\"10\" step=\"0.1\" class=\"form-control\" value=\"<?= h($editor['rating'] ?? '') ?>\" required></label>\n        <div class=\"col-auto\"><button name=\"action\" value=\"save\" class=\"btn btn-primary\">Save</button></div>"
+    },
+    {
+      "path": "lab5/restapiclientdemo/index.php",
+      "before": "<th>Release date</th><th>Actions</th>",
+      "after": "<th>Release date</th><th>Rating</th><th>Actions</th>"
+    },
+    {
+      "path": "lab5/restapiclientdemo/index.php",
+      "before": "                    <td>\n                        <a href=\"?edit=",
+      "after": "                    <td><?= h($movie['rating']) ?></td>\n                    <td>\n                        <a href=\"?edit="
+    },
+    {
+      "path": "lab5/restapiclientdemo/index.php",
+      "before": "colspan=\"5\">No movies found.",
+      "after": "colspan=\"6\">No movies found."
+    },
+    {
+      "path": "lab5/restapiclientdemo/api.php",
+      "before": "400 => 'Check the title, genre, and release date.',",
+      "after": "400 => 'Check the title, genre, release date, and rating.',"
+    }
+  ]
+}

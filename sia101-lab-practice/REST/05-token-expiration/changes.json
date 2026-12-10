@@ -1,0 +1,10 @@
+{
+  "title": "REST 05 — Expire tokens after 30 minutes",
+  "edits": [
+    {
+      "path": "lab6/Authentication/TokenAuthentication.cs",
+      "before": "        var active = await database.Tokens.AnyAsync(token => token.TokenId == tokenId && token.Status == ApiToken.LoggedIn,\n            Context.RequestAborted);",
+      "after": "        var cutoff = DateTime.UtcNow.AddMinutes(-30);\n        var active = await database.Tokens.AnyAsync(token => token.TokenId == tokenId &&\n            token.Status == ApiToken.LoggedIn && token.CreatedAt >= cutoff,\n            Context.RequestAborted);"
+    }
+  ]
+}

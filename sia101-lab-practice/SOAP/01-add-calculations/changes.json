@@ -1,0 +1,14 @@
+{
+  "title": "SOAP 01 — Add calculation methods",
+  "edits": [
+    {
+      "path": "lab3/IT4bSoapServer.asmx.cs",
+      "before": "        [WebMethod]\n        public string Login(string username, string password)",
+      "after": "        [WebMethod]\n        public double RectangleArea(double width, double height)\n        {\n            if (double.IsNaN(width) || double.IsInfinity(width) || width < 0 ||\n                double.IsNaN(height) || double.IsInfinity(height) || height < 0)\n                throw ClientFault(\"Dimensions must be finite and nonnegative.\");\n\n            var area = width * height;\n            if (double.IsInfinity(area))\n                throw ClientFault(\"Area is too large.\");\n            return area;\n        }\n\n        [WebMethod]\n        public double FahrenheitToCelsius(double fahrenheit)\n        {\n            if (double.IsNaN(fahrenheit) || double.IsInfinity(fahrenheit))\n                throw ClientFault(\"Enter a finite temperature.\");\n            return (fahrenheit - 32) / 9 * 5;\n        }\n\n        [WebMethod]\n        public string Login(string username, string password)"
+    },
+    {
+      "path": "lab3/calculation-demo.php",
+      "create": "<?php\nrequire __DIR__ . '/getallproducts.php';\ntry {\n    $soap = productSoap();\n    $area = $soap->RectangleArea(['width' => 5, 'height' => 4]);\n    $temp = $soap->FahrenheitToCelsius(['fahrenheit' => 212]);\n    echo 'Area: ' . htmlspecialchars((string) $area->RectangleAreaResult);\n    echo '<br>Celsius: ' . htmlspecialchars((string) $temp->FahrenheitToCelsiusResult);\n} catch (SoapFault $e) {\n    http_response_code(502);\n    echo 'SOAP request failed: ' . htmlspecialchars($e->getMessage());\n}\n"
+    }
+  ]
+}

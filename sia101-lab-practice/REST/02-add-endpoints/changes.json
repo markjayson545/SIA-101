@@ -1,0 +1,10 @@
+{
+  "title": "REST 02 — Add count and year endpoints",
+  "edits": [
+    {
+      "path": "lab5/Controllers/MoviesController.cs",
+      "before": "    [HttpGet(\"{id:int}\")]",
+      "after": "    [HttpGet(\"count\")]\n    public async Task<ActionResult<int>> GetMovieCount(CancellationToken cancellationToken)\n    {\n        return await database.Movies.CountAsync(cancellationToken);\n    }\n\n    [HttpGet(\"year/{year:int}\")]\n    public async Task<ActionResult<List<Movie>>> GetMoviesByYear(int year, CancellationToken cancellationToken)\n    {\n        if (year < 1 || year > 9999)\n            return BadRequest(\"Enter a valid year.\");\n\n        return await database.Movies.AsNoTracking()\n            .Where(movie => movie.ReleaseDate.Year == year)\n            .OrderBy(movie => movie.Id)\n            .ToListAsync(cancellationToken);\n    }\n\n    [HttpGet(\"{id:int}\")]"
+    }
+  ]
+}
